@@ -1,0 +1,115 @@
+"""Les dix-huit créatures, tournées vers la droite."""
+from pix import *
+from matiere import *
+R = lambda c, o='#1a1430', l='#fff3cf', k=.62, m=.5: rampe(c, o, l, 8, k, m)
+FER = R('#98a2b4', '#1a1c34', '#ffffff', .7, .75); OR = R('#dba545', '#4a2030', '#fff4b8'); OS = R('#dcd2b4', '#3a2c3c', '#fffef0'); PEAU = R('#d99a70', '#5b2438', '#ffe9c4'); BOIS = R('#8a5a34', '#2a1828', '#f0d090'); CUIR = R('#6a4630')
+BLEU = R('#3a62ae', '#141238', '#b8dcff'); ROUGE = R('#b03a34', '#2a0c28', '#ffc890'); BLANC = R('#dfe2ea', '#3a3a62', '#ffffff'); NOIR = R('#3c3850', '#0e0a1c', '#a8a4c8'); VERT = R('#5e8a44', '#14283a', '#e8f0a0')
+def fin(I, a=.6, ey=5, ex=1.4, s=1, p=0., k=.4): I.remue(fibres(I, a, ey, ex, s, p) + nuage(I.h, I.w, 7, 7, s) * .8, None, grands(I, 40)); return I.contour(k)
+def jambes(I, x, y, J, B, e=3.2, ec=5, h=17):
+    I.tube([(x - 2, y - h, e), (x - ec, y - h / 2, e * .9), (x - ec, y - 3, e * .8)], J, amb=-.18); I.ell(x - ec + 1.4, y - 1.6, 4, 2.4, B, amb=-.15); I.tube([(x + 3, y - h, e), (x + ec, y - h / 2, e * .9), (x + ec - .5, y - 3, e * .8)], J); I.ell(x + ec + 1, y - 1.6, 4.2, 2.5, B)
+def bras(I, pts, C, P, r=2.8): I.tube([(x, y, r - i * .25) for i, (x, y) in enumerate(pts)], C); I.ell(pts[-1][0], pts[-1][1], 2.3, 2.3, P)
+def visage(I, x, y, P, r=5.4): I.ell(x, y, r, r * 1.05, P); I.ell(x + r * .95, y + 1, 1.4, 1.3, P, sep=False); I.rect(x + r * .3, y - 1, 2, 2, '#241430')
+def casque(I, x, y, M, r=6.2): I.ell(x - .4, y - 1.4, r, r, M, clip=lambda X, Y: Y < y + .6); I.rect(x - r, y, r * 2, 1, M[1]); I.rect(x + r * .55, y - 1, 1, 5, M[5])
+def lame(I, x1, y1, x2, y2, M=FER, e=1.5): I.cap(x1, y1, x2, y2, e, .7, M); 
+def plume(I, x, y, s, C, n=5, l=30, a0=-70, o=20, g=4.6):
+    for i in range(n): a = np.deg2rad(a0 + i * o); q = l * (1 - i * .12); I.tube([(x, y, g * .7), (x + s * np.cos(a) * q * .55, y + np.sin(a) * q * .55 - 2, g), (x + s * np.cos(a) * q, y + np.sin(a) * q, 1.2)], C)
+def membrane(I, x, y, D, C, B):      # aile de dragon : doigts et peau
+    P = [(x + a, y + b) for a, b in D]
+    for p, q in zip(P[:-1], P[1:]): I.poly([(x, y), p, ((p[0] + q[0]) / 2 * .84 + x * .16, (p[1] + q[1]) / 2 * .84 + y * .16), q], C, .05, (-.3, .35), biseau=0)
+    for p in P: I.tube([(x, y, 2.2), (p[0], p[1], .9)], B)
+
+def piquier():
+    I = Img(60, 66); x, y = 26, 63; I.cap(x + 2, 60, x + 24, 3, 1.1, 1.1, BOIS); I.poly([(x + 21, 9), (x + 27, 7), (x + 26.5, -1 + 1)], FER, .3, biseau=.3)
+    bras(I, [(x - 4, y - 32), (x - 1, y - 24), (x + 9, y - 27)], BLEU, PEAU); jambes(I, x, y, FER, CUIR); I.tube([(x, y - 32, 6), (x + .5, y - 22, 6), (x, y - 15, 6.6)], BLEU); I.rect(x - 1, y - 30, 3, 14, '#e8d48a'); I.rect(x - 6, y - 21, 13, 2, CUIR[2]); I.poly([(x - 6, y - 16), (x + 7, y - 16), (x + 8, y - 10), (x - 7, y - 10)], BLEU, 0, (-.3, -.2))
+    visage(I, x + 1, y - 41, PEAU); casque(I, x + 1, y - 42, FER, 6.4); I.ell(x + 1, y - 43, 9, 2, FER); I.ell(x, y - 33, 6.6, 3.4, FER); bras(I, [(x + 3, y - 32), (x + 6, y - 25), (x + 12, y - 33)], BLEU, PEAU, 3); return fin(I)
+def archer():
+    I = Img(58, 60); x, y = 24, 57; V = R('#4e7a4a', '#12283a', '#e0f0a0'); I.poly([(x - 9, y - 38), (x - 4, y - 41), (x - 2, y - 24), (x - 7, y - 22)], CUIR, 0); [I.trait(x - 9 + k * 2, y - 44, x - 8 + k * 2, y - 38, '#f0e8d8') for k in range(3)]
+    bras(I, [(x + 2, y - 33), (x + 10, y - 33), (x + 18, y - 33)], V, PEAU); jambes(I, x, y, R('#7a6248'), CUIR); I.tube([(x, y - 32, 5.6), (x, y - 16, 5.6)], V); I.poly([(x - 6, y - 17), (x + 6, y - 17), (x + 7, y - 10), (x - 7, y - 10)], V, 0, (-.3, -.2)); I.rect(x - 5, y - 21, 11, 2, CUIR[1])
+    I.ell(x, y - 41, 7, 7.4, V); visage(I, x + 2, y - 40, PEAU, 4.8); I.ell(x - 1, y - 44, 7, 4, V, clip=lambda X, Y: Y < y - 41); I.poly([(x - 7, y - 44), (x - 13, y - 38), (x - 5, y - 38)], V)
+    I.tube([(x + 17, y - 50, 1), (x + 23, y - 42, 1.4), (x + 23, y - 24, 1.4), (x + 17, y - 16, 1)], BOIS); I.trait(x + 17, y - 50, x + 5, y - 33, '#f0ecd8'); I.trait(x + 5, y - 33, x + 17, y - 16, '#f0ecd8'); I.trait(x + 5, y - 33, x + 29, y - 33, '#e8d8a8'); I.poly([(x + 28, y - 35), (x + 33, y - 32.5), (x + 28, y - 30)], FER, .3); bras(I, [(x - 1, y - 32), (x - 6, y - 31), (x + 5, y - 33)], V, PEAU); return fin(I)
+def griffon():
+    I = Img(84, 74); C = R('#c08a4a', '#3a1830', '#ffe8a8'); P = R('#a86a3c', '#2c1430', '#ffd890'); T = R('#ece4d4', '#5a4468', '#ffffff'); plume(I, 40, 40, -1, P, 6, 34, -82, 17, 4.6)
+    for a in (22, 50): I.tube([(a, 50, 5), (a - 2, 60, 3.4), (a + 1, 69, 2.4)], C, amb=-.22)
+    I.tube([(18, 46, 3), (8, 44, 1.6), (4, 34, 1.6)], C); I.ell(4, 32, 3, 3.6, P); I.tube([(22, 47, 9), (38, 46, 9.5), (52, 42, 9)], C)
+    for a in (27, 55): I.tube([(a, 52, 5.6), (a + 1, 62, 3.6), (a + 2, 69, 2.6)], C if a < 40 else OR); [I.cap(a + 2, 70, a + 5 + k * 2, 72, 1.2, .6, OR) for k in range(2)]
+    I.tube([(54, 40, 9), (60, 28, 7.5), (62, 20, 7)], T); I.ell(63, 17, 8, 7.4, T); I.poly([(68, 13), (78, 17), (77, 23), (73, 20), (67, 21)], OR, .1, (-.3, -.3)); I.poly([(56, 13), (52, 3), (61, 10)], T); I.rect(66, 14, 3, 3, '#ffcf30'); I.rect(67, 14, 2, 3, '#1a0a1a'); I.trait(64, 12, 69, 13, '#6a4a5a')
+    plume(I, 44, 40, -1, C, 6, 38, -100, 17, 5); return fin(I, .8, 5, 1.3, 3, .4)
+def homme():
+    I = Img(64, 64); x, y = 30, 61; lame(I, x - 9, y - 27, x - 26, y - 47, FER, 1.8); jambes(I, x, y, FER, FER, 3.8, 5.6); I.tube([(x, y - 32, 7.4), (x, y - 16, 7)], FER); I.poly([(x - 6, y - 32), (x + 7, y - 32), (x + 8, y - 9), (x - 7, y - 9)], ROUGE, .05, (-.3, -.1)); I.rect(x - 1, y - 30, 3, 20, OR[5]); I.rect(x - 5, y - 26, 11, 3, OR[5]); I.rect(x - 7, y - 19, 15, 2, CUIR[1])
+    I.ell(x + 1, y - 41, 7, 7.6, FER); I.rect(x + 1, y - 43, 8, 2, '#141022'); [I.rect(x + 3 + k * 2, y - 39, 1, 2, '#141022') for k in range(3)]; I.tube([(x, y - 48, 2.4), (x - 7, y - 53, 2.6), (x - 13, y - 48, 1.6)], ROUGE)
+    I.ell(x - 7, y - 32, 4.6, 4, FER); bras(I, [(x - 7, y - 31), (x - 11, y - 25), (x - 9, y - 26)], FER, FER, 3.2); I.cap(x - 13, y - 27, x - 7, y - 32, 1.2, 1.2, OR); I.poly([(x + 5, y - 33), (x + 21, y - 33), (x + 21, y - 21), (x + 13, y - 10), (x + 5, y - 21)], BLEU, .1, (-.3, -.1), .5); I.rect(x + 12, y - 31, 2, 18, OR[5]); I.rect(x + 7, y - 27, 12, 2, OR[5]); return fin(I)
+def cheval(I, x, y, C, K, housse=None, morte=False):
+    for a, b in ((-14, -2), (12, 3)): I.tube([(x + a, y - 20, 4.4), (x + a + b, y - 10, 2.8), (x + a + b * .3, y - 2, 2)], C, amb=-.25); I.ell(x + a + b * .3 + 1, y - 1.4, 2.8, 2, K)
+    I.tube([(x - 21, y - 29, 3), (x - 28, y - 24, 3), (x - 29, y - 12, 1.4)], K); I.tube([(x - 15, y - 26, 8.4), (x, y - 25, 8), (x + 13, y - 27, 8.6)], C)
+    for a, b in ((-17, 4), (15, 6)): I.tube([(x + a, y - 21, 5), (x + a + b, y - 11, 3), (x + a + b * .5, y - 2, 2.2)], C); I.ell(x + a + b * .5 + 1, y - 1.4, 3, 2.1, K)
+    if housse: I.poly([(x - 21, y - 34), (x + 19, y - 35), (x + 20, y - 16), (x + 13, y - 12), (x + 6, y - 17), (x - 5, y - 17), (x - 13, y - 11), (x - 22, y - 16)], housse, .05, (-.25, -.15))
+    I.tube([(x + 15, y - 30, 7), (x + 23, y - 42, 5), (x + 26, y - 47, 4.6)], housse or C); I.tube([(x + 25, y - 48, 5), (x + 35, y - 41, 3.2)], C); I.poly([(x + 22, y - 51), (x + 23, y - 58), (x + 27, y - 52)], C); I.tube([(x + 21, y - 53, 2.4), (x + 15, y - 44, 3), (x + 9, y - 34, 2.4)], K); I.rect(x + 27, y - 49, 2, 2, '#ff5040' if morte else '#1a0a1a'); I.px([(x + 36, y - 41)], '#1a0a1a')
+def cavalier():
+    I = Img(92, 82); x, y = 36, 79; cheval(I, x, y, R('#d8d0c8', '#4a3a58', '#ffffff'), R('#8a7a80'), BLEU); [I.rect(x - 16 + k * 10, y - 27, 3, 3, OR[5]) for k in range(4)]
+    I.tube([(x - 1, y - 54, 6), (x - 1, y - 40, 6)], FER); I.tube([(x + 1, y - 38, 4), (x + 7, y - 30, 3.4), (x + 5, y - 20, 2.8)], FER); I.ell(x + 7, y - 18, 4, 2.2, FER); I.ell(x + 1, y - 62, 6, 6.6, FER); I.rect(x + 2, y - 64, 6, 2, '#141022'); I.tube([(x, y - 68, 2), (x - 6, y - 72, 2.6), (x - 11, y - 67, 1.4)], ROUGE); I.cap(x - 14, y - 40, x + 50, y - 53, 1.6, 1, BOIS); I.poly([(x + 47, y - 55), (x + 55, y - 54), (x + 48, y - 50)], FER, .4); I.poly([(x + 32, y - 49), (x + 44, y - 51), (x + 40, y - 45), (x + 43, y - 41), (x + 33, y - 42)], ROUGE); bras(I, [(x + 1, y - 53), (x + 4, y - 46), (x + 10, y - 45)], FER, FER, 3.2); return fin(I)
+def ange():
+    I = Img(92, 86); x, y = 42, 80; W = R('#e8ecf6', '#5a68a8', '#ffffff'); plume(I, x + 2, y - 40, 1, W, 7, 40, -86, 17, 4.6); plume(I, x - 2, y - 40, -1, W, 7, 42, -86, 17, 5)
+    I.poly([(x - 6, y - 26), (x + 6, y - 26), (x + 12, y - 4), (x + 4, y - 7), (x - 2, y - 1), (x - 11, y - 6)], BLANC, .1, (-.35, -.2)); I.tube([(x, y - 42, 6.4), (x, y - 27, 5.4)], OR); I.rect(x - 5, y - 27, 11, 2, '#a04a30')
+    I.ell(x + 1, y - 53, 6.6, 7, R('#e8c060')); visage(I, x + 2, y - 52, PEAU, 5); I.ell(x, y - 57, 6, 3, R('#e8c060')); I.tube([(x - 5, y - 54, 2.4), (x - 7, y - 44, 2)], R('#e8c060')); [I.px([(int(x + 1 + np.cos(a) * 8), int(y - 65 + np.sin(a) * 2.4))], '#fff0a0') for a in np.arange(0, 6.3, .12)]
+    I.cap(x + 11, y - 32, x + 34, y - 62, 2, 1, R('#ffd060', '#c03a20', '#ffffff')); I.cap(x + 8, y - 36, x + 15, y - 31, 1.3, 1.3, OR); bras(I, [(x + 4, y - 41), (x + 9, y - 36), (x + 11, y - 32)], OR, PEAU, 3); return fin(I, .6, 7, 1.4, 4)
+def os_(I, x, y, C=OS):
+    for s in (-1, 1): a = 4.4 * s; I.tube([(x + 1 + s * 2, y - 18, 1.8), (x + a + 1, y - 10, 1.5), (x + a, y - 2, 1.5)], C, amb=-.2 if s < 0 else 0); I.ell(x + a + 2, y - 1.3, 3.2, 1.6, C)
+    I.tube([(x, y - 32, 1.8), (x, y - 18, 1.8)], C); [I.tube([(x - 5 + k * .4, y - 31 + k * 4, 1.2), (x + 1, y - 29.5 + k * 4, 1.3), (x + 5.4 - k * .4, y - 31 + k * 4, 1.2)], C) for k in range(3)]; I.ell(x + 1, y - 18, 4.6, 2.6, C)
+def crane(I, x, y, r=5.6, C=OS, o='#ff6a3a'): I.ell(x, y, r, r, C); I.poly([(x - 1, y + 3), (x + r, y + 2), (x + r - 1, y + r + 1), (x, y + r)], C); I.rect(x + 1, y - 1, 3, 3, '#1a0c20'); I.px([(x + 2, y)], o); I.px([(x + 5, y + 2)], '#1a0c20'); [I.px([(x + 1 + k * 2, y + r - 1)], '#3a2434') for k in range(2)]
+def squelette():
+    I = Img(56, 60); x, y = 25, 57; I.tube([(x - 5, y - 31, 1.6), (x - 9, y - 25, 1.4), (x - 5, y - 20, 1.4)], OS, amb=-.2); os_(I, x, y); crane(I, x + 1, y - 40); I.ell(x, y - 43, 7, 4, R('#7a5a4a'), clip=lambda X, Y: Y < y - 42); I.tube([(x + 5, y - 31, 1.6), (x + 9, y - 25, 1.5), (x + 14, y - 29, 1.5)], OS); lame(I, x + 15, y - 27, x + 24, y - 47, R('#8a7a74', '#2a1828', '#e8d8c0'), 1.6); I.cap(x + 11, y - 32, x + 18, y - 29, 1, 1, CUIR); I.ell(x - 5, y - 23, 7, 8, R('#7a4a34')); I.ell(x - 5, y - 23, 2.4, 2.6, FER); return fin(I, .4)
+def zombie():
+    I = Img(56, 58); x, y = 24, 55; Z = R('#7e9a72', '#1c2440', '#e0ecb0'); H = R('#6a5a64'); jambes(I, x, y, H, Z, 3.4, 5); I.tube([(x - 1, y - 31, 6.6), (x, y - 16, 6)], H); I.ell(x + 2, y - 24, 3, 3.6, R('#a04a4a')); [I.rect(x, y - 26 + k * 2, 5, 1, OS[5]) for k in range(3)]; bras(I, [(x - 3, y - 31), (x + 5, y - 33), (x + 16, y - 36)], H, Z, 2.8); I.ell(x + 2, y - 40, 6, 6.4, Z); I.rect(x + 4, y - 41, 3, 2, '#f8f0a0'); I.px([(x + 5, y - 41)], '#1a0a1a'); I.poly([(x + 3, y - 37), (x + 8, y - 37), (x + 6, y - 34)], R('#4a1a2a'), -.3); I.ell(x, y - 45, 5, 2.4, R('#3a3440')); I.px([(x - 2, y - 40), (x - 1, y - 39), (x - 1, y - 38)], '#a04a4a'); bras(I, [(x + 2, y - 30), (x + 10, y - 28), (x + 21, y - 31)], H, Z, 3); return fin(I, .8, 4, 1.8)
+def spectre():
+    I = Img(66, 68); C = R('#7ec4d0', '#1c2458', '#f4ffff', .7, .7); I.tube([(32, 24, 11), (28, 40, 12), (18, 52, 8), (8, 60, 3), (3, 58, 1)], C); I.tube([(32, 44, 7), (28, 58, 4), (24, 66, 1)], C, sep=False); I.tube([(38, 40, 5), (38, 54, 3), (36, 62, 1)], C, sep=False); I.ell(34, 20, 10, 11, C); I.ell(37, 21, 7, 8, R('#1c2450', '#080818', '#4a6aa0')); I.rect(37, 18, 3, 3, '#ffffff'); I.rect(42, 18, 2, 3, '#ffffff'); I.ell(40, 26, 2.2, 3, R('#0a0820'), sep=False)
+    for d in (0, 9): I.tube([(34, 33 + d, 4), (46, 32 + d, 3.2), (56, 27 + d, 2.4)], C); [I.cap(56, 27 + d, 61, 23 + d + k * 4, 1.2, .5, C) for k in range(3)]
+    return fin(I, 1.1, 14, 1.8, 3, .4, .5)
+def vampire():
+    I = Img(66, 68); x, y = 30, 65; P = R('#d8d0dc', '#4a3a68', '#ffffff'); C = R('#4a2240', '#100818', '#c06a90'); I.poly([(x - 6, y - 42), (x + 6, y - 42), (x + 10, y - 8), (x + 2, y - 13), (x - 8, y - 3), (x - 14, y - 9), (x - 24, y - 6), (x - 16, y - 28)], C, 0, (-.2, -.2)); jambes(I, x, y, NOIR, NOIR, 3, 4.6, 19); I.tube([(x, y - 35, 5.8), (x, y - 18, 5)], NOIR); I.poly([(x + 1, y - 38), (x + 6, y - 38), (x + 4, y - 24)], BLANC); I.px([(x + 4, y - 34), (x + 4, y - 31)], '#d8304a')
+    I.poly([(x - 8, y - 48), (x - 5, y - 36), (x + 8, y - 36), (x + 3, y - 40)], ROUGE); visage(I, x + 1, y - 45, P, 5.4); I.ell(x - 1, y - 49, 6, 4, NOIR); I.poly([(x + 1, y - 51), (x + 7, y - 49), (x + 3, y - 46)], NOIR); I.px([(x + 4, y - 41), (x + 6, y - 41)], '#ffffff'); I.px([(x + 3, y - 46), (x + 4, y - 46)], '#e03040')
+    I.poly([(x + 4, y - 37), (x + 14, y - 40), (x + 26, y - 50), (x + 24, y - 34), (x + 18, y - 27), (x + 14, y - 30), (x + 10, y - 20)], C, .1, (-.3, .2)); bras(I, [(x + 5, y - 36), (x + 13, y - 36), (x + 21, y - 43)], NOIR, P, 2.6); [I.cap(x + 21, y - 43, x + 26, y - 47 + k * 3, 1, .5, P) for k in range(3)]; return fin(I, .6, 9)
+def liche():
+    I = Img(66, 74); x, y = 28, 70; C = R('#5a3f86', '#140c30', '#e0b8ff'); V = '#7affb0'; I.cap(x + 15, y, x + 17, y - 54, 1.4, 1.4, BOIS); I.ell(x + 17, y - 60, 5.4, 5.4, R('#4adf9a', '#0a3a4a', '#ffffff')); [I.cap(x + 17, y - 53, x + 17 + s * 6, y - 63, 1.4, .8, OS) for s in (-1, 1)]
+    I.poly([(x - 7, y - 40), (x + 7, y - 40), (x + 12, y), (x + 5, y - 3), (x, y), (x - 6, y - 3), (x - 13, y)], C, .05, (-.35, -.15)); I.rect(x - 1, y - 36, 3, 34, OR[4]); I.ell(x, y - 40, 9, 5, C); I.ell(x, y - 48, 7.6, 8.4, C); crane(I, x + 2, y - 47, 5.2, OS, V); I.poly([(x - 6, y - 53), (x - 5, y - 62), (x - 1, y - 56), (x + 2, y - 64), (x + 4, y - 56), (x + 8, y - 60), (x + 8, y - 52)], OR, .1); I.tube([(x - 6, y - 38, 3.4), (x - 12, y - 28, 4.4), (x - 9, y - 23, 3.4)], C); I.tube([(x - 8, y - 23, 1.4), (x - 4, y - 25, 1.2)], OS); I.tube([(x + 5, y - 38, 3.4), (x + 12, y - 33, 4.4)], C); I.ell(x + 16, y - 34, 2.4, 2.4, OS); return fin(I, .8, 12, 1.7)
+def dragonos():
+    I = Img(124, 98); M = R('#6a4a7a', '#180c2c', '#d8a0d0'); membrane(I, 52, 46, [(-30, -40), (-46, -22), (-50, 0), (-36, 12)], M, OS)
+    I.tube([(34, 62, 4), (18, 70, 3), (6, 64, 2), (3, 54, 1)], OS, motif=lambda T, Q: -.5 * (np.sin(T * 1.2) > .5))
+    for a in (40, 62): I.tube([(a, 62, 3.4), (a - 4, 76, 2.6), (a + 2, 90, 2.2)], OS, amb=-.25); [I.cap(a + 2, 90, a + 6 + k * 3, 94, 1.4, .7, OS) for k in range(2)]
+    I.tube([(34, 60, 5), (50, 53, 5.5), (68, 52, 5.4)], OS); [I.tube([(42 + k * 6, 54, 1.7), (38 + k * 6, 64, 1.8), (43 + k * 6, 72, 1)], OS) for k in range(5)]
+    for a in (46, 70): I.tube([(a, 62, 4), (a - 4, 76, 3), (a + 3, 91, 2.6)], OS); [I.cap(a + 3, 91, a + 7 + k * 3, 95, 1.6, .7, OS) for k in range(3)]
+    I.tube([(68, 52, 5), (82, 42, 4.6), (88, 28, 4.4), (96, 22, 4.6)], OS, motif=lambda T, Q: -.5 * (np.sin(T * 1.05) > .55)); [I.poly([(72 + k * 5, 46 - k * 6), (69 + k * 5, 38 - k * 6), (77 + k * 5, 41 - k * 6)], OS) for k in range(3)]
+    I.ell(99, 21, 8.6, 7.4, OS); I.poly([(100, 15), (119, 20), (120, 26), (101, 27)], OS, .1, (-.2, -.3)); I.poly([(99, 28), (115, 30), (112, 35), (98, 34)], OS, -.15); [I.poly([(105 + k * 4, 26), (108 + k * 4, 26), (106.5 + k * 4, 30)], BLANC, .5, biseau=0) for k in range(4)]; I.ell(102, 20, 3, 2.8, R('#1a0820'), sep=False); I.rect(102, 19, 2, 2, '#7affb0')
+    for s in (0, 5): I.tube([(95, 16 + s, 2.6), (86, 8 + s, 1.8), (80, 8 + s, .8)], OS)
+    membrane(I, 56, 48, [(-10, -46), (-32, -38), (-46, -18), (-40, 2)], M, OS); return fin(I, .7, 5, 1.8, 5)
+def gobelin():
+    I = Img(52, 48); x, y = 22, 45; G = R('#7fa03e', '#1c2a34', '#f0f0a0'); jambes(I, x, y, G, CUIR, 2.6, 4.4, 11); I.tube([(x, y - 21, 5.4), (x, y - 11, 5.8)], CUIR); bras(I, [(x - 3, y - 21), (x - 7, y - 15), (x - 3, y - 12)], G, G, 2.2); I.ell(x + 2, y - 29, 7.4, 6.6, G); I.poly([(x - 4, y - 31), (x - 15, y - 37), (x - 4, y - 26)], G); I.poly([(x + 8, y - 30), (x + 15, y - 26), (x + 8, y - 26)], G); I.rect(x + 3, y - 32, 3, 2, '#ffd040'); I.px([(x + 5, y - 32)], '#1a0a1a'); I.trait(x + 3, y - 25, x + 8, y - 25, '#3a1a2a'); I.px([(x + 4, y - 26), (x + 7, y - 26)], '#fff'); I.ell(x, y - 34, 6, 3, R('#a04a34')); bras(I, [(x + 3, y - 20), (x + 9, y - 17), (x + 14, y - 21)], G, G, 2.4); lame(I, x + 14, y - 20, x + 25, y - 30, FER, 1.6); return fin(I, .6)
+def loup():
+    I = Img(72, 50); C = R('#7e8494', '#1c1a38', '#f0f0ff'); V = R('#c8c4c4')
+    for a, b in ((14, -3), (42, 3)): I.tube([(a, 29, 5), (a + b, 38, 2.8), (a + b + 1, 46, 2)], C, amb=-.25)
+    I.tube([(13, 22, 4), (5, 20, 4.4), (0, 28, 1.4)], C); I.tube([(16, 25, 8), (30, 24, 8), (44, 22, 9)], C); [I.tube([(24 + k * 5, 17 - k * .4, 2.6), (20 + k * 5, 11 - k * .5, .8)], C) for k in range(6)]
+    for a, b in ((18, -2), (47, 3)): I.tube([(a, 29, 5.6), (a + b, 38, 3), (a + b + 1, 46, 2.2)], C); I.ell(a + b + 3, 47, 3.4, 1.8, C)
+    I.ell(53, 17, 8.4, 8, C); I.tube([(57, 19, 5), (67, 22, 2.6)], C); I.tube([(57, 25, 2.6), (65, 27, 1.4)], V); I.poly([(47, 12), (48, 2), (53, 9)], C); I.poly([(53, 10), (56, 1), (59, 10)], C); I.rect(58, 15, 3, 2, '#ffd040'); I.px([(60, 15)], '#1a0a1a'); I.rect(68, 20, 2, 2, '#1a0a1a'); [I.px([(60 + k * 2, 24)], '#ffffff') for k in range(4)]; return fin(I, 1.15, 5, 1.2, 4, -.5)
+def elfe():
+    I = Img(60, 62); x, y = 25, 59; V = R('#3f8a72', '#0e2040', '#d0ffd0'); B = R('#e4cc80'); I.poly([(x - 5, y - 36), (x + 4, y - 36), (x + 2, y - 8), (x - 12, y - 5)], R('#5a4a86'), 0, (-.2, -.2)); bras(I, [(x + 2, y - 34), (x + 10, y - 36), (x + 18, y - 37)], V, PEAU, 2.4); jambes(I, x, y, R('#c8b48a'), CUIR, 2.7, 5, 19); I.tube([(x, y - 34, 4.8), (x, y - 18, 4.8)], V); I.poly([(x - 5, y - 20), (x + 5, y - 20), (x + 7, y - 12), (x, y - 15), (x - 6, y - 11)], V); I.rect(x - 4, y - 23, 9, 2, OR[4])
+    I.ell(x, y - 43, 6, 6.4, B); I.tube([(x - 4, y - 43, 3), (x - 8, y - 32, 2.6), (x - 9, y - 24, 1)], B); visage(I, x + 2, y - 42, R('#eabf98', '#6a3448', '#fff0d8'), 4.6); I.poly([(x - 1, y - 43), (x - 8, y - 48), (x, y - 40)], PEAU); I.ell(x + 1, y - 46.6, 5.4, 2.4, B); I.rect(x - 4, y - 45, 10, 1, '#7affc0')
+    I.tube([(x + 15, y - 56, .9), (x + 23, y - 47, 1.4), (x + 21, y - 37, 1.2), (x + 23, y - 27, 1.4), (x + 15, y - 18, .9)], R('#e8e0c0')); I.trait(x + 15, y - 56, x + 4, y - 37, '#c8fff0'); I.trait(x + 4, y - 37, x + 15, y - 18, '#c8fff0'); I.trait(x + 4, y - 37, x + 31, y - 37, '#ffffff'); I.poly([(x + 30, y - 39), (x + 35, y - 36.5), (x + 30, y - 34)], R('#7affc0')); bras(I, [(x - 1, y - 34), (x - 6, y - 35), (x + 4, y - 37)], V, PEAU, 2.6); return fin(I, .6, 6)
+def golem():
+    I = Img(66, 66); C = R('#8a8478', '#241c34', '#f0e8c8'); V = '#6ad0ff'
+    for a, b in ((22, -.2), (40, 0)): I.poly([(a - 6, 44), (a + 7, 44), (a + 9, 63), (a - 8, 63)], C, b, (-.3, -.2))
+    I.poly([(4, 26), (15, 24), (15, 48), (12, 54), (3, 53), (1, 44)], C, -.15, (-.3, -.1)); I.poly([(14, 20), (24, 14), (42, 14), (51, 21), (49, 40), (42, 47), (22, 47), (15, 40)], C, .1, (-.35, -.15)); I.ell(32, 30, 5, 5, R('#2a6a9a', '#0a1a3a', '#c0ffff')); I.poly([(27, 4), (40, 4), (43, 10), (41, 17), (26, 17), (24, 10)], C, .15, (-.3, -.1)); I.rect(33, 9, 3, 3, V); I.rect(38, 9, 3, 3, V); I.rect(30, 7, 12, 1, C[1]); I.poly([(47, 22), (58, 24), (62, 42), (60, 54), (48, 54), (48, 42)], C, .1, (-.3, -.1)); [I.rect(49 + k * 4, 51, 1, 3, C[1]) for k in range(3)]; I.trait(20, 22, 26, 32, C[1]); I.trait(26, 32, 24, 38, C[1]); I.trait(44, 20, 41, 28, C[1]); fin(I, 1.1, 3, 2.4); r = np.random.RandomState(2); q = I.a & (nuage(66, 66, 9, 9, 4) > .22) & (I.Y < 46); I.c[q] = pal(['#4a7038', '#6a8c48', '#88a858'])[r.randint(0, 3, (66, 66))][q]; return I
+def ogre():
+    I = Img(76, 76); x, y = 32, 73; O = R('#c08a62', '#40203c', '#ffe4b0'); jambes(I, x, y, O, O, 6, 8, 20); I.poly([(x - 13, y - 26), (x + 14, y - 26), (x + 16, y - 13), (x + 5, y - 9), (x - 6, y - 12), (x - 14, y - 11)], CUIR, 0, (-.3, -.1)); bras(I, [(x - 9, y - 45), (x - 17, y - 34), (x - 13, y - 25)], O, O, 5); I.tube([(x, y - 45, 11), (x + 2, y - 32, 13)], O); I.ell(x + 7, y - 30, 8, 7, O, sep=False); I.rect(x - 11, y - 24, 25, 3, '#3a2430'); I.ell(x + 2, y - 23, 3, 3, OS)
+    I.ell(x + 5, y - 57, 8.6, 8.4, O); I.poly([(x + 5, y - 55), (x + 15, y - 54), (x + 13, y - 48), (x + 4, y - 48)], O, -.1); I.rect(x + 8, y - 60, 3, 2, '#ffe060'); I.px([(x + 10, y - 60)], '#1a0a1a'); I.trait(x + 6, y - 62, x + 13, y - 61, O[1], 2); [I.poly([(x + 8 + k * 4, y - 52), (x + 10 + k * 4, y - 52), (x + 9 + k * 4, y - 57)], OS, .4, biseau=0) for k in range(2)]; I.tube([(x, y - 63, 2.6), (x - 5, y - 68, 1)], R('#4a3038')); I.ell(x - 3, y - 56, 2.4, 3.4, O)
+    I.tube([(x + 20, y - 30, 2.6), (x + 28, y - 50, 4.6), (x + 32, y - 60, 6)], BOIS); [I.poly([(x + 27 + a, y - 58 + b), (x + 30 + a, y - 56 + b), (x + 27 + a * 2.2, y - 62 + b)], FER, .3, biseau=0) for a, b in ((-3, 6), (6, 2), (2, -4))]; bras(I, [(x + 8, y - 45), (x + 17, y - 38), (x + 20, y - 31)], O, O, 5.4); return fin(I, .7, 4, 2)
+def dragon():
+    I = Img(128, 100); C = R('#4f8f4a', '#0f2440', '#eaf59a'); V = R('#d8c27a', '#5a3a3a', '#fff8c8'); M = R('#7a9a3a', '#1a2a38', '#f8f090'); membrane(I, 54, 46, [(-28, -42), (-46, -24), (-51, -2), (-36, 12)], M, C)
+    I.tube([(34, 64, 8), (18, 74, 5), (6, 68, 3), (4, 56, 1.4)], C); I.poly([(4, 58), (-1, 49), (9, 52)], M)
+    for a in (40, 66): I.tube([(a, 64, 7), (a - 4, 78, 4), (a + 2, 92, 3)], C, amb=-.25); [I.cap(a + 2, 92, a + 6 + k * 3, 96, 1.6, .8, OS) for k in range(2)]
+    ec = lambda T, Q: .32 * np.sin(T * 1.2) * np.cos(Q * 7); I.tube([(34, 62, 11), (52, 58, 13), (70, 54, 11)], C, motif=ec); I.tube([(40, 70, 6), (54, 69, 7), (70, 63, 6)], V, sep=False, motif=lambda T, Q: -.35 * (np.sin(T * 1.3) > .4))
+    for a in (46, 74): I.tube([(a, 64, 8), (a - 4, 78, 5), (a + 3, 92, 3.4)], C); [I.cap(a + 3, 92, a + 7 + k * 3, 97, 1.8, .8, OS) for k in range(3)]
+    I.tube([(70, 54, 9), (84, 42, 7), (88, 28, 6), (97, 22, 6)], C, motif=ec); I.tube([(78, 53, 3), (90, 42, 3), (93, 31, 2.6)], V, sep=False); [I.poly([(40 + k * 7, 47 - (k > 4) * (k - 4) * 6), (38 + k * 7, 39 - (k > 4) * (k - 4) * 6), (46 + k * 7, 46 - (k > 4) * (k - 4) * 6)], M) for k in range(8)]
+    I.ell(100, 21, 9.4, 8, C); I.poly([(101, 14), (120, 19), (123, 26), (102, 28)], C, .1, (-.2, -.3)); I.poly([(100, 28), (117, 31), (114, 36), (99, 35)], C, -.1); I.rect(104, 28, 14, 2, '#a02a34'); [I.poly([(106 + k * 4, 26), (109 + k * 4, 26), (107.5 + k * 4, 31)], BLANC, .5, biseau=0) for k in range(4)]; I.rect(104, 17, 4, 3, '#ffe040'); I.rect(106, 17, 1, 3, '#1a0a1a'); I.px([(120, 21)], '#0f1a2a'); [I.tube([(96, 15 + s, 2.8), (87, 7 + s, 1.8), (81, 8 + s, .8)], OS) for s in (0, 5)]
+    membrane(I, 58, 50, [(-8, -49), (-32, -42), (-48, -22), (-42, 0)], M, C); return fin(I, .7, 3, 2)
+L = [piquier, archer, griffon, homme, cavalier, ange, squelette, zombie, spectre, vampire, liche, dragonos, gobelin, loup, elfe, golem, ogre, dragon]
+TOUT = {f.__name__: f for f in L}
+if __name__ == '__main__': planche([f().image() for f in L], 6, 2, '#6a8a5a').save('/tmp/cr.png')

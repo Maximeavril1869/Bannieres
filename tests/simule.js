@@ -1,0 +1,5 @@
+/* Parties entières ordinateur contre ordinateur. node tests/simule.js <parties> [carte] */
+const R = require('../js/regles.js'), IA = require('../js/ia.js'), C = require('../js/cartes.js');
+function partie(c, graine, max) { const J = R.neuve({ c, camp: graine % 2, diff: 1, graine, auto: 1 }); while (J.fin === null && J.jour < (max || 200)) { IA.joueTour(J, J.tour); if (J.fin === null) R.finTour(J); } return J; }
+if (require.main === module) { const n = +process.argv[2] || 6; for (const c of C) { if (process.argv[3] && c.id !== process.argv[3]) continue; let j0 = 0, roy = 0, fini = 0, jours = [], t = Date.now(), niv = 0; for (let g = 0; g < n; g++) { const J = partie(c.id, g + 1); if (J.fin !== null) { fini++; j0 += J.fin === 0; roy += J.J[J.fin].camp === 'royaume'; jours.push(J.jour); } niv = Math.max(niv, ...J.H.map((h) => h.niv)); } console.log(c.id.padEnd(9), 'finies', fini + '/' + n, 'joueur 0', j0, 'royaume', roy, 'jours', jours.join(' '), 'niv', niv, ((Date.now() - t) / n | 0) + ' ms'); } }
+module.exports = { partie };
