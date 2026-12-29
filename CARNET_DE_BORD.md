@@ -1,6 +1,19 @@
 # Carnet de bord
 
-Version en ligne : **1.0.0**
+Version en ligne : **1.1.0**
+
+## 29/12/2026 — 1.1.0 : un but, et un conseiller
+
+Retour de Maxime : visuels « un peu cheap » (château, carte, ressources), et « construit sans vrai but ». Il veut garder toute la profondeur, bien expliquée.
+
+- Cap de la ville : on choisit ce qu'on vise (anges, dragons d'os, palais). Étapes, délai et ressource manquante affichés, bâtiments utiles en tête. Les autres disent à quoi ils servent.
+- Six étapes de la première mine à la capitale ennemie, chacune récompensée. Le joueur seul reçoit ces dons, pas l'ordinateur : la partie est donc un peu plus facile qu'en 1.0.0.
+- Bouton « Que faire ? » : meilleur coup du moment, sa raison, l'étape en cours, la rumeur sur l'ennemi. Il ne tient compte que de ce que le joueur a découvert, sauf la rumeur.
+- Essais : `tests/e2e.py` choisissait toujours la Nécropole par erreur ; le Royaume est maintenant joué aussi.
+
+Mesures : en suivant le conseiller à la lettre contre l'adversaire « Paisible », deux parties sur trois gagnées (17 et 23 jours), la troisième encore en cours au jour 30.
+
+En cours, pas dans le jeu : essai de décors modelés en 3D puis photographiés (Blender), ville du Royaume et coin de carte. En attente de l'avis de Maxime.
 
 ## 28/12/2026 — 1.0.0 : première version
 

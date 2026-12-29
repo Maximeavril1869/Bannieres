@@ -7,6 +7,7 @@ Page statique, sans bibliothèque ni construction. Les règles ne connaissent pa
 | `js/donnees.js` | Créatures, bâtiments, sorts, artefacts, compétences, héros. `val` = valeur d'une créature, calculée |
 | `js/combat.js` | Combat sur 11 × 9 hexagones : `neuf`, `joue(B, action)` renvoie les événements, `pense(B)` choisit pour l'ordinateur, `termine` = combat rapide |
 | `js/regles.js` | Carte : chemins, pas, trésors, villes, jours, résultat des combats. État `J` = objet JSON |
+| `js/conseil.js` | Le but : les six étapes de la conquête (`J.et`), le cap d'une ville (`v.cap`, `plan`), la rumeur sur les forces, et `conseil(J)`, le meilleur coup du moment avec sa raison. Règles pures, il réutilise `IA.cible` |
 | `js/ia.js` | Adversaire. `tour(J, j)` est un générateur : il s'arrête à chaque pas ou bataille pour que l'écran suive |
 | `js/cartes.js` | Produit par `outils/cartes.js` |
 | `js/atlas.js`, `img/` | Produits par `outils/peint.py` |

@@ -43,5 +43,5 @@
     }
   }
   function joueTour(J, j) { const G = tour(J, j); let r = G.next(); while (!r.done) r = G.next(); }
-  const Y = { tour, joueTour, villes }; if (typeof module !== 'undefined') module.exports = Y; racine.IA = Y;
+  const Y = { tour, joueTour, villes, cible }; if (typeof module !== 'undefined') module.exports = Y; racine.IA = Y;
 })(typeof window !== 'undefined' ? window : globalThis);

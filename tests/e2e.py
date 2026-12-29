@@ -13,7 +13,7 @@ def joue(p, n):
     def shot(x): g.wait_for_timeout(150); g.screenshot(path=f'{S}/{n}_{x}.jpg', type='jpeg', quality=88); o = ev("document.documentElement.scrollWidth>innerWidth+1"); assert not o, 'déborde ' + x
     def case(x, y):
         q = ev("([x,y])=>{const r=Dessin.cv.getBoundingClientRect(),D=Dessin.dpr(),V=Dessin.V;return [r.left+((x*24+12-V.x)*V.s+Dessin.W/2)/D,r.top+((y*24+12-V.y)*V.s+Dessin.H/2)/D]}", [x, y]); g.touchscreen.tap(*q); g.wait_for_timeout(60)
-    g.wait_for_timeout(700); shot('titre'); tap('[data-t=neuve]'); g.wait_for_timeout(300); shot('neuve'); tap('[data-k="camp:%d"]' % (n in ('iphone', 'ipad') and 0 or 1)); tap('[data-q="1"]'); g.wait_for_timeout(300); shot('aide'); tap('#voile .fort'); g.wait_for_timeout(700); shot('carte')
+    g.wait_for_timeout(700); shot('titre'); tap('[data-t=neuve]'); g.wait_for_timeout(300); shot('neuve'); tap('[data-k="camp:%d"]' % (0 if n in ('iphone', 'ipad') else 1)); tap('[data-q="1"]'); g.wait_for_timeout(300); shot('aide'); tap('#voile .fort'); g.wait_for_timeout(700); shot('carte')
     # ville : bâtir, recruter, armée
     tap('#bas [data-v]'); g.wait_for_timeout(500); shot('ville'); tap('[data-b]:not([disabled])'); g.wait_for_timeout(300); assert ev("App.J.V[0].fait") == 1; tap('[data-o=recruter]'); g.wait_for_timeout(200); shot('recruter'); tap('[data-r]:not([disabled])'); g.wait_for_timeout(200); shot('combien'); tap('#ok'); tap('[data-tout]'); tap('[data-o=armee]'); g.wait_for_timeout(200); shot('armee'); tap('[data-o=taverne]'); g.wait_for_timeout(150); shot('taverne'); tap('[data-x]')
     # avancer d'un trésor à l'autre, au doigt
