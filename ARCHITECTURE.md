@@ -26,3 +26,5 @@ Sauvegarde : `bannieres:v1:partie`, `:choix`, `:palmares`, `:zoom`, `:son`, `:mu
 Outils : `node outils/cartes.js` puis `python3 outils/peint.py` puis `python3 outils/liste.py`. Changer les cartes casse les parties en cours. `creatures.py` et `lieux.py` contiennent les dessins, `pix.py` et `matiere.py` viennent d'Oracle.
 
 Version : `APP_VERSION` dans `index.html` = `VERSION` dans `sw.js`.
+
+`outils/trois_d/` : essai de décors en 3D (Blender), hors du jeu. `kit.py` matières et formes, `ville.py` et `carte.py` les deux scènes.

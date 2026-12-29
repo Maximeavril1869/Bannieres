@@ -13,7 +13,7 @@ Retour de Maxime : visuels « un peu cheap » (château, carte, ressources), et 
 
 Mesures : en suivant le conseiller à la lettre contre l'adversaire « Paisible », deux parties sur trois gagnées (17 et 23 jours), la troisième encore en cours au jour 30.
 
-En cours, pas dans le jeu : essai de décors modelés en 3D puis photographiés (Blender), ville du Royaume et coin de carte. En attente de l'avis de Maxime.
+En cours, pas dans le jeu : essai de décors modelés en 3D puis photographiés (Blender), ville du Royaume et coin de carte. En attente de l'avis de Maxime. Sources et images dans `outils/trois_d/`. Pour relancer : Python 3.13, `pip install bpy numpy`, puis depuis ce dossier `python ville.py` (brouillon, 30 s, `/tmp/v3d.png`) ou `python ville.py fin` (6 min) ; pareil pour `carte.py` (`/tmp/c3d.png`).
 
 ## 28/12/2026 — 1.0.0 : première version
 
